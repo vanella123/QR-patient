@@ -1,4 +1,8 @@
 service/PatientService.class
+service/LoginService.class
+modele/Login.class
+controller/LoginController.class
+dao/LoginDAO.class
 modele/Patient.class
 controller/PatientController.class
 dao/PatientDAO.class

@@ -1,74 +1,130 @@
 package dao;
-import modele.* ; 
-import java.util.* ; 
-import java.sql.* ; 
+
+import java.sql.*;
+import java.util.ArrayList;
+import modele.Patient;
+
 public class PatientDAO {
-    public PatientDAO(){}
-    public static ArrayList<Patient> getAll(Connection c) throws Exception{
-        String sql = "SELECT * FROM patient" ; 
-        ArrayList<Patient> listePatients = new ArrayList<>() ; 
-        try(PreparedStatement psmt = c.prepareStatement(sql)){
-            ResultSet rs = psmt.executeQuery() ; 
-            while(rs.next()){
-                Patient p = new Patient() ; 
-                p.setId(rs.getInt("id")) ; 
-                p.setEtat_civile(rs.getString("etat_civile")) ; 
-                listePatients.add(p) ; 
+
+    public static ArrayList<Patient> findAll(Connection c) throws Exception {
+        ArrayList<Patient> patients = new ArrayList<>();
+
+        String sql = "SELECT * FROM patient";
+
+        try (PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Patient p = new Patient(
+                    rs.getInt("id"),
+                    rs.getString("nom"),
+                    rs.getString("prenom"),
+                    rs.getString("date_naissance"),
+                    rs.getString("sexe"),
+                    rs.getString("adresse"),
+                    rs.getString("telephone"),
+                    rs.getString("email"),
+                    rs.getString("profession")
+                );
+
+                patients.add(p);
             }
-            return listePatients ;
-        } catch (Exception e ){
-            throw e ; 
         }
+
+        return patients;
     }
-    public static boolean chechExistePatient(Connection c , Patient p) throws Exception {
-        String sql = "SELECT * FROM patient where id = ? " ; 
-        try(PreparedStatement psmt = c.prepareStatement(sql)){
-            psmt.setInt(1, p.getId());
-            try(ResultSet rs = psmt.executeQuery()){
-                if(rs.next()){
-                    return true ; 
+
+    // RECHERCHER UN PATIENT PAR ID
+    public static Patient findById(Connection c, int id) throws Exception {
+        String sql = "SELECT * FROM patient WHERE id = ?";
+
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Patient(
+                        rs.getInt("id"),
+                        rs.getString("nom"),
+                        rs.getString("prenom"),
+                        rs.getString("date_naissance"),
+                        rs.getString("sexe"),
+                        rs.getString("adresse"),
+                        rs.getString("telephone"),
+                        rs.getString("email"),
+                        rs.getString("profession")
+                    );
                 }
-                return  false ; 
             }
-        } catch (Exception e ){
-            throw e ; 
+        }
+
+        return null;
+    }
+
+    // VERIFIER SI UN PATIENT EXISTE
+    public static boolean checkExistePatient(Connection c, Patient p) throws Exception {
+        String sql = "SELECT COUNT(*) FROM patient WHERE id = ?";
+
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, p.getId());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    // SUPPRIMER UN PATIENT
+    public static void delete(Connection c, Patient p) throws Exception {
+        String sql = "DELETE FROM patient WHERE id = ?";
+
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, p.getId());
+            ps.executeUpdate();
         }
     }
 
-    public static void delete(Connection c , Patient p ) throws Exception{
-        String sql = "DELETE FROM patient where id = ? " ; 
-        try(PreparedStatement psmt = c.prepareStatement(sql)){
-            psmt.setInt(1 , p.getId()) ; 
-            int rowsAffected = psmt.executeUpdate() ; 
-            if(rowsAffected == 0 ) {
-                throw new Exception("Aucun patient trouvé avec l'ID spécifié : " + p.getId());
-            }
-            System.out.println("Patient supprimé avec succès. Nombre de lignes affectées : " + rowsAffected);
+    // ENREGISTRER UN PATIENT
+    public static void save(Connection c, Patient p) throws Exception {
+        String sql = "INSERT INTO patient (nom, prenom, date_naissance, sexe, adresse, telephone, email, profession) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, p.getNom());
+            ps.setString(2, p.getPrenom());
+            ps.setString(3, p.getDate_naissance());
+            ps.setString(4, p.getSexe());
+            ps.setString(5, p.getAdresse());
+            ps.setString(6, p.getTelephone());
+            ps.setString(7, p.getEmail());
+            ps.setString(8, p.getProfession());
+
+            ps.executeUpdate();
         }
     }
 
-    public static void save(Connection c , Patient p) throws Exception{
-        String sql = "INSERT INTO patient (etat_civile) VALUES (?)" ; 
-        try(PreparedStatement psmt = c.prepareStatement(sql)){
-            psmt.setString(1 , p.getEtat_civile()) ; 
-            int rowsAffected = psmt.executeUpdate() ; 
-            if(rowsAffected == 0 ) {
-                throw new Exception("Erreur lors de l'insertion du patient.");
-            }
-            System.out.println("Patient inséré avec succès. Nombre de lignes affectées : " + rowsAffected);
-        }
-    }
+    // MODIFIER UN PATIENT
+    public static void update(Connection c, Patient p) throws Exception {
+        String sql = "UPDATE patient SET nom = ?, prenom = ?, date_naissance = ?, "
+                   + "sexe = ?, adresse = ?, telephone = ?, email = ?, profession = ? "
+                   + "WHERE id = ?";
 
-    public static void update(Connection c , Patient p) throws Exception{
-        String sql = "UPDATE patient SET etat_civile = ? WHERE id = ?" ; 
-        try(PreparedStatement psmt = c.prepareStatement(sql)){
-            psmt.setString(1 , p.getEtat_civile()) ; 
-            psmt.setInt(2 , p.getId()) ; 
-            int rowsAffected = psmt.executeUpdate() ; 
-            if(rowsAffected == 0 ) {
-                throw new Exception("Aucun patient trouvé avec l'ID spécifié : " + p.getId());
-            }
-            System.out.println("Patient mis à jour avec succès. Nombre de lignes affectées : " + rowsAffected);
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, p.getNom());
+            ps.setString(2, p.getPrenom());
+            ps.setString(3, p.getDate_naissance());
+            ps.setString(4, p.getSexe());
+            ps.setString(5, p.getAdresse());
+            ps.setString(6, p.getTelephone());
+            ps.setString(7, p.getEmail());
+            ps.setString(8, p.getProfession());
+            ps.setInt(9, p.getId());
+
+            ps.executeUpdate();
         }
     }
 }

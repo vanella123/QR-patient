@@ -6,6 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Liste des patients</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -18,7 +19,7 @@
         }
 
         table {
-            width: 60%;
+            width: 100%;
             border-collapse: collapse;
             background-color: white;
         }
@@ -39,6 +40,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <h1>Liste des patients</h1>
@@ -47,7 +49,14 @@
         <thead>
             <tr>
                 <th>ID</th>
-                <th>État civil</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date de naissance</th>
+                <th>Sexe</th>
+                <th>Adresse</th>
+                <th>Téléphone</th>
+                <th>Email</th>
+                <th>Profession</th>
             </tr>
         </thead>
 
@@ -55,7 +64,14 @@
             <c:forEach var="patient" items="${patients}">
                 <tr>
                     <td>${patient.id}</td>
-                    <td>${patient.etat_civile}</td>
+                    <td>${patient.nom}</td>
+                    <td>${patient.prenom}</td>
+                    <td>${patient.date_naissance}</td>
+                    <td>${patient.sexe}</td>
+                    <td>${patient.adresse}</td>
+                    <td>${patient.telephone}</td>
+                    <td>${patient.email}</td>
+                    <td>${patient.profession}</td>
                 </tr>
             </c:forEach>
         </tbody>

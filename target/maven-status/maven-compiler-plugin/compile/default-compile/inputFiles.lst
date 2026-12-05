@@ -1,4 +1,8 @@
+/home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/src/main/java/service/LoginService.java
 /home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/src/main/java/service/PatientService.java
+/home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/src/main/java/controller/LoginController.java
 /home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/src/main/java/modele/Patient.java
 /home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/src/main/java/controller/PatientController.java
 /home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/src/main/java/dao/PatientDAO.java
+/home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/src/main/java/modele/Login.java
+/home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/src/main/java/dao/LoginDAO.java

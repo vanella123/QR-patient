@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <copy file="/home/vaa/Documents/L3/S5/Mr Naina/Extra/QR-patient/target/QR-patient-1.0-SNAPSHOT.war" tofile="/home/vaa/Documents/tomcat11/webapps/QR-patient.war" overwrite="true" />
+  </target>
+</project>

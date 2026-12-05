@@ -31,6 +31,11 @@
         <url-pattern>/</url-pattern>
     </servlet-mapping>
 
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>/ressources/*</url-pattern>
+    </servlet-mapping>
+
     <context-param>
     <param-name>view.prefix</param-name>
     <param-value>/WEB-INF/views/</param-value> </context-param>
