@@ -20,6 +20,7 @@ public class PatientController {
         mv.setView("patients");
         return mv;
     }
+    
     @ApiRest
     @UrlMapping(url = "/patient", method = "GET", view = "patient")
     public Patient getPatientById(int id) throws Exception {
