@@ -6,7 +6,7 @@ create table patient (
 ) ; 
 
 insert into patient (etat_civile) values ('Harena') ;
-insert int ADDo patient (etat_civile) values ('Dino') ;
+insert int ADD patient (etat_civile) values ('Dino') ;
 
 alter table patient drop column etat_civile ;
 ALTER TABLE patient ADD COLUMN nom VARCHAR(100);
@@ -38,7 +38,6 @@ create table role (
 )
 
 INSERT INTO role (libelle) VALUES
-('public'),
 ('medecin'),
 ('patient');
 

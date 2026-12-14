@@ -54,4 +54,10 @@ public class LoginService {
             LoginDAO.delete(c, l);
         }
     }
+
+    public void getId(Login l) throws Exception {
+        try(Connection c = dbConfig.openConnection()){
+            LoginDAO.getId(c , l ) ; 
+        }
+    }
 }

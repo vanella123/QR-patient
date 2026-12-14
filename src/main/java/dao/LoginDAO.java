@@ -88,4 +88,17 @@ public class LoginDAO {
             psmt.executeUpdate();
         }
     }
+
+    public static void getId(Connection c , Login l) throws Exception {
+        String sql = "SELECT * FROM Login where login = ? and Mdp = ? " ; 
+        try(PreparedStatement psmt = c.prepareStatement(sql)){
+            psmt.setString(1 , l.getLogin()) ; 
+            psmt.setString(2 , l.getMdp()) ; 
+            try(ResultSet rs = psmt.executeQuery()){
+                while(rs.next()){
+                    l.setId(rs.getInt("id")) ; 
+                }
+            }
+        }
+    }
 }

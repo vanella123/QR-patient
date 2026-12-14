@@ -10,7 +10,7 @@
 </head>
 <body>
     <main class="login-container">
-        <form class="login-form" method="post">
+        <form class="login-form" method="post" action="login">
             <h1>Connexion</h1>
 
             <label for="login">Login</label>

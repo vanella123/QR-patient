@@ -54,4 +54,10 @@ public class PatientService {
             PatientDAO.update(c, p);
         }
     }
+
+    public Patient findById(int d ) throws Exception {
+        try(Connection c = dbConfig.openConnection()){
+           return PatientDAO.findById(c, d) ; 
+        }
+    }
 }

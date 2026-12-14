@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Liste des patients</title>
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -38,13 +38,40 @@
         tr:nth-child(even) {
             background-color: #f2f2f2;
         }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logout {
+            color: #e74c3c;
+            font-size: 22px;
+            text-decoration: none;
+            padding: 10px;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            color: #c0392b;
+            transform: scale(1.1);
+        }
     </style>
 </head>
 
 <body>
 
-    <h1>Liste des patients</h1>
+    <div class="header">
+        <h1>Liste des patients</h1>
 
+        <a href="logout"
+        class="logout"
+        title="Se déconnecter">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+    </div>
     <table>
         <thead>
             <tr>
@@ -57,9 +84,9 @@
                 <th>Téléphone</th>
                 <th>Email</th>
                 <th>Profession</th>
+                <th>Actions</th>
             </tr>
         </thead>
-
         <tbody>
             <c:forEach var="patient" items="${patients}">
                 <tr>
@@ -72,10 +99,21 @@
                     <td>${patient.telephone}</td>
                     <td>${patient.email}</td>
                     <td>${patient.profession}</td>
+                    <td>
+                        <p>
+                            <input type="button" onclick="getIdPatient(${patient.id})" value="Voir QR">
+                        </p>
+                    </td>
                 </tr>
             </c:forEach>
         </tbody>
     </table>
-
+<script>
+    function getIdPatient(id) {
+        window.location.href = 'http://' + window.location.hostname
+            + ':3000/traitement.php?id=' + encodeURIComponent(id);
+        
+    }
+</script>
 </body>
 </html>
