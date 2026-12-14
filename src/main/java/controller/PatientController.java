@@ -20,22 +20,9 @@ public class PatientController {
         mv.setView("patients");
         return mv;
     }
-
+    @ApiRest
     @UrlMapping(url = "/patient", method = "GET", view = "patient")
-    public ModelAndView getPatientById(int id) throws Exception {
-        ModelAndView mv = new ModelAndView("patient");
-        if (id <= 0) {
-            mv.addObject("erreur", "Identifiant patient invalide.");
-            return mv;
-        }
-
-        Patient patient = patientService.findById(id);
-        if (patient == null) {
-            mv.addObject("erreur", "Patient introuvable.");
-            return mv;
-        }
-
-        mv.addObject("patient", patient);
-        return mv;
+    public Patient getPatientById(int id) throws Exception {
+        return patientService.findById(id);
     }
 }
