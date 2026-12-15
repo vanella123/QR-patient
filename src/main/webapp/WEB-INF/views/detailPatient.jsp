@@ -57,15 +57,15 @@
         </c:when>
         <c:when test="${not empty patient}">
             <dl>
-                <dt>ID</dt><dd><c:out value="${patient.id}"/></dd>
-                <dt>Nom</dt><dd><c:out value="${patient.nom}"/></dd>
-                <dt>Prénom</dt><dd><c:out value="${patient.prenom}"/></dd>
-                <dt>Date de naissance</dt><dd><c:out value="${patient.date_naissance}"/></dd>
-                <dt>Sexe</dt><dd><c:out value="${patient.sexe}"/></dd>
-                <dt>Adresse</dt><dd><c:out value="${patient.adresse}"/></dd>
-                <dt>Téléphone</dt><dd><c:out value="${patient.telephone}"/></dd>
-                <dt>Email</dt><dd><c:out value="${patient.email}"/></dd>
-                <dt>Profession</dt><dd><c:out value="${patient.profession}"/></dd>
+                <dt>ID</dt><dd><c:out value="${result.id}"/></dd>
+                <dt>Nom</dt><dd><c:out value="${result.nom}"/></dd>
+                <dt>Prénom</dt><dd><c:out value="${result.prenom}"/></dd>
+                <dt>Date de naissance</dt><dd><c:out value="${result.date_naissance}"/></dd>
+                <dt>Sexe</dt><dd><c:out value="${result.sexe}"/></dd>
+                <dt>Adresse</dt><dd><c:out value="${result.adresse}"/></dd>
+                <dt>Téléphone</dt><dd><c:out value="${result.telephone}"/></dd>
+                <dt>Email</dt><dd><c:out value="${result.email}"/></dd>
+                <dt>Profession</dt><dd><c:out value="${result.profession}"/></dd>
             </dl>
         </c:when>
         <c:otherwise>

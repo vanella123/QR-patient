@@ -103,6 +103,10 @@
                         <p>
                             <input type="button" onclick="getIdPatient(${patient.id})" value="Voir QR">
                         </p>
+                        <p>
+                            <a href="detailPatient?id=${patient.id}">Voir détails</a>
+                        </p>
+                        
                     </td>
                 </tr>
             </c:forEach>

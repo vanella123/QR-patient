@@ -22,8 +22,15 @@ public class PatientController {
     }
     
     @ApiRest
-    @UrlMapping(url = "/patient", method = "GET", view = "patient")
+    @UrlMapping(url = "/patient", method = "GET")
     public Patient getPatientById(int id) throws Exception {
         return patientService.findById(id);
     }
+
+    @Auth
+    @UrlMapping(url ="detailPatient", method = "GET", view = "detailPatient")
+    public Patient getDetailPatient(int id) throws Exception{
+        return patientService.findById(id);
+    }
 }
+
