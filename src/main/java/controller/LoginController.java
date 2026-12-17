@@ -28,6 +28,9 @@ public class LoginController {
             return mv;
         }
 
+        
+        
+
         session.setAttribute("userConnecte", login.getLogin());
         return "redirect:/patients";
     }

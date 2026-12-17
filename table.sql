@@ -31,7 +31,6 @@ VALUES
 
 delete from patient where id = 1 ; 
 
-
 create table role (
     id int AUTO_INCREMENT PRIMARY key , 
     libelle VARCHAR(100) 
